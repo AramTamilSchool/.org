@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aram Tamil School — அறம் தமிழ் பள்ளி · Mountain House, CA 95391</title>
+  <style>
+    /* CSS Variables for colors and properties */
+    :root {
+      --green-900: #0b3d2e;
+      --green-800: #0f5136;
+      --green-700: #146c43;
+      --green-600: #198754;
+      --green-500: #20c997;
+      --green-100: #e6f7f0;
+      --text: #0b261d;
+      --bg: #ffffff;
+      --muted: #546e62;
+      --ring: #94d6b5;
+      --card: #f5fbf8;
+    }
+
+    /* Universal box-sizing for consistent layout */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Basic body and font styles */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header styles */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, var(--green-900), var(--green-700));
+      color: #fff;
+      border-bottom: 1px solid #ffffff1a;
+    }
+
+    /* Container for content width */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Navigation Flexbox container */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    /* Brand (logo + school name) styles */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px; /* Adjusted gap for better spacing */
+      margin-left: -10px;
+    }
+
+    .brand .logo img {
+      width: 70px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* Navigation links */
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      opacity: .9;
+    }
+
+    nav a:hover, nav a:focus {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* Hero section styles */
+    .hero {
+      background: linear-gradient(180deg, var(--green-700), var(--green-600));
+      color: #fff;
+      padding: 64px 0 56px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: clamp(16px, 2.2vw, 18px);
+      opacity: .95;
+    }
+
+    /* Call to action (CTA) buttons */
+    .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: .2px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--green-800);
+      box-shadow: 0 6px 16px #0000002a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: #ffffff1a;
+      color: #fff;
+      outline: 1px solid #ffffff3a;
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff2a;
+      transform: translateY(-1px);
+    }
+
+    /* Section spacing */
+    section {
+      padding: 56px 0;
+    }
+
+    /* Heading styles */
+    h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      margin: 0 0 16px;
+      color: var(--green-800);
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Cards section */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e8f3ec;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px #0b3d2e14;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--green-900);
+    }
+
+    .card p {
+      margin: 0;
+      color: #355046;
+    }
+
+    /* Contact grid layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid #e8f3ec;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* List styles */
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #d9eee3;
+    }
+
+    .list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer styles */
+    footer {
+      background: var(--green-900);
+      color: #cfe9de;
+      padding: 18px 0;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #ffffff;
+      opacity: .9;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+      opacity: 1;
+    }
+
+    /* Focus accessibility styles */
+    :focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+    <header>
+        <div class="container nav" style="display: flex; align-items: center; justify-content: space-between; padding-left: 0;">
+          
+          <div class="brand" aria-label="Aram Tamil School" style="display: flex; align-items: center; gap: 12px; margin-left: -10px;">
+            <div class="logo">
+              <a href="/">
+                <img src="logo.png" alt="Aram Tamil School Logo" style="width: 70px; height: 60px; border-radius: 10px; object-fit: cover;">
+              </a>
+            </div>
+            <div style="color: #fff; line-height: 1.2;">
+                <div style="font-size: 18px; font-weight: 700;">Aram Tamil School — அறம் தமிழ் பள்ளி</div>
+                <div style="font-size: 12px; opacity: .85;">Mountain House, CA 95391</div>
+                <div style="font-size: 14px; font-weight: 600; opacity: 0.9; margin-top: 2px;">அறம் செய்ய விரும்பு</div>
+            </div>
+          </div>
+          
+          <nav aria-label="Primary" style="display: flex; gap: 18px;">
+            <a href="#about">About / பற்றி</a>
+            <a href="#programs">Programs / பாடத்திட்டம்</a>
+            <a href="#events">Events / நிகழ்வுகள்</a>
+            <a href="#contact">Contact / தொடர்பு</a>
+          </nav>
+          
+        </div>
+    </header>
+      
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>Learn Tamil with Community, Culture & Care / சமூகத்துடன், கலாச்சாரம் & பராமரிப்புடன் தமிழ் கற்றல்</h1>
+          <p>We are a volunteer‑run Tamil school serving families in Mountain House (95391). Weekend classes, cultural activities, and a welcoming community.<br>
+             மவுண்டின் ஹவுஸ் குடும்பங்களுக்கு (95391) வார இறுதி வகுப்புகள், கலாச்சார நிகழ்ச்சிகள் மற்றும் வரவேற்கும் சமூகத்தை வழங்கும் தன்னார்வ இயக்கப்பட்ட தமிழ் பள்ளி.</p>
+          <div class="cta">
+              <a class="btn btn-primary" href="https://www.catamilacademy.org/cta/StudentReg.aspx" target="_blank">
+                  Enroll Now / பதிவு செய்க
+                </a>
+                
+            <a class="btn btn-ghost" href="#programs">See Programs / பாடத்திட்டம் பார்க்க</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2>About Us / எங்கள் பற்றி</h2>
+          <p class="lead">Aram Tamil School helps children and adults read, write, and speak Tamil while connecting with heritage through songs, stories, arts, and celebrations.<br>
+          பாடல்கள், கதைகள், கலை மற்றும் கொண்டாட்டங்கள் மூலம் பாரம்பரியத்துடன் இணைந்து, அரம் தமிழ் பள்ளி குழந்தைகள் மற்றும் பெரியவர்களுக்கு தமிழ் வாசிப்பு, எழுத்து, பேச்சு கற்றலில் உதவுகிறது.</p>
+        </div>
+      </section>
+
+      <section id="programs">
+        <div class="container">
+          <h2>Programs / பாடத்திட்டங்கள்</h2>
+          <div class="cards">
+            <div class="card">
+              <h3>Beginners (Kids) / ஆரம்பக்கல்வி (குழந்தைகள்)</h3>
+              <p>Letters, basics, phonics, and simple conversation / எழுத்துக்கள், அடிப்படை, ஒலி பயிற்சி மற்றும் எளிய உரையாடல்</p>
+            </div>
+            <div class="card">
+              <h3>Intermediate / நடுத்தர</h3>
+              <p>Reading stories, writing practice, vocabulary building / கதைகள் வாசித்தல், எழுத்து பயிற்சி, சொற்கள் உருவாக்கல்</p>
+            </div>
+            <div class="card">
+              <h3>Advanced / HSCP / மேம்பட்ட</h3>
+              <p>Grammar, essays, presentations, and cultural projects / இலக்கணம், கட்டுரைகள், கருத்துரை மற்றும் கலாச்சார திட்டங்கள்</p>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <section id="events">
+        <div class="container">
+          <h2>Events / நிகழ்வுகள்</h2>
+          <div class="cards">
+          
+            <div class="card">
+              <h3>Pongal Celebrations / பொங்கல் கொண்டாட்டம்</h3>
+              <p>Traditional games, kolams, and festive performances / பாரம்பரிய விளையாட்டு, கோலம் மற்றும் திருவிழா நிகழ்ச்சிகள்</p>
+            </div>
+            <div class="card">
+              <h3>Annual Day / ஆண்டு விழா</h3>
+              <p>Student showcases, awards, and community potluck / மாணவர்கள் முன்னணி, பரிசுகள் மற்றும் சமூக பொட்டு லக்</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container contact-grid">
+          <div class="panel">
+            <h2>Contact & Location / தொடர்பு & இடம்</h2>
+            <ul class="list">
+              <li><strong>Address / முகவரி:</strong> Mountain House, CA 95391</li>
+              <li><strong>Email / மின்னஞ்சல்:</strong> <a href="principal@aramtamilschool.org">principal@aramtamilschool.org</a></li>
+              <li><strong>WhatsApp / வாட்ஸ்அப்:</strong> <a href="#">Join our class groups / வகுப்புக் குழுக்களில் சேரவும்</a></li>
+              <li><strong>Class Hours / வகுப்பு நேரம்:</strong> Weekends (Sat/Sun) — times vary by level / வார இறுதி (சனி/ஞாயிறு) — நிலைபாடு மாறும்</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <span id="year"></span> © Aram Tamil School — அறம் தமிழ் பள்ளி · All rights reserved / அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
